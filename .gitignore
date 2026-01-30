@@ -4,6 +4,9 @@ pio.tar
 web
 web.tar
 
+# Triangulation module - private anchor coordinates
+src/modules/TriangulationAnchors.h
+
 # ignore vscode IDE settings files
 .vscode/*
 !.vscode/settings.json

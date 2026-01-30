@@ -107,11 +107,17 @@
 #include "modules/DropzoneModule.h"
 #endif
 
+#if !MESHTASTIC_EXCLUDE_TRIANGULATION
+#include "modules/TriangulationModule.h"
+#endif
+
 /**
  * Create module instances here.  If you are adding a new module, you must 'new' it here (or somewhere else)
  */
 void setupModules()
 {
+    LOG_INFO("=== setupModules() START ===");
+    
 #if (HAS_BUTTON || ARCH_PORTDUINO) && !MESHTASTIC_EXCLUDE_INPUTBROKER
     if (config.display.displaymode != meshtastic_Config_DisplayConfig_DisplayMode_COLOR) {
         inputBroker = new InputBroker();
@@ -158,6 +164,18 @@ void setupModules()
 #endif
 #if !MESHTASTIC_EXCLUDE_DROPZONE
     dropzoneModule = new DropzoneModule();
+#endif
+#if !MESHTASTIC_EXCLUDE_TRIANGULATION
+    LOG_INFO(">>> Creating TriangulationModule...");
+    triangulationModule = new TriangulationModule();
+    LOG_INFO(">>> TriangulationModule created, calling setup...");
+    if (triangulationModule) {
+        LOG_INFO(">>> triangulationModule pointer is valid");
+    } else {
+        LOG_ERROR(">>> triangulationModule pointer is NULL!");
+    }
+#else
+    LOG_WARN(">>> MESHTASTIC_EXCLUDE_TRIANGULATION is defined - module EXCLUDED");
 #endif
 #if !MESHTASTIC_EXCLUDE_GENERIC_THREAD_MODULE
     new GenericThreadModule();

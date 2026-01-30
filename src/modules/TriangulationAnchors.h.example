@@ -1,0 +1,36 @@
+// TriangulationAnchors.h.example
+// Example configuration file for triangulation anchor nodes
+// 
+// SETUP INSTRUCTIONS:
+// 1. Copy this file to TriangulationAnchors.h
+// 2. Replace the example values with your real anchor node IDs and coordinates
+// 3. TriangulationAnchors.h is in .gitignore and won't be committed
+//
+// How to get Node IDs:
+// - Open Meshtastic app
+// - Go to node list
+// - Long press on a node -> "Copy node ID"
+// - Or use: meshtastic --info (shows node ID in hex)
+//
+// Coordinate format:
+// - Latitude: decimal degrees (e.g. 51.721189)
+// - Longitude: decimal degrees (e.g. 36.119032)
+// - Altitude: meters above sea level (MSL)
+
+#pragma once
+
+// Static anchor node configuration
+// Replace with your real anchor node IDs and coordinates
+static const AnchorNodeConfig ANCHOR_NODES[] = {
+    // Format: {NodeID, latitude, longitude, altitude_msl_meters}
+    
+    // Example anchor nodes (REPLACE THESE!):
+    {0xAAAAAAAA, 51.721189, 36.119032, 150},  // Anchor 1: Home router
+    {0xBBBBBBBB, 51.722797, 36.118979, 145},  // Anchor 2: Office building
+    {0xCCCCCCCC, 51.726572, 36.121652, 160},  // Anchor 3: Tower
+    
+    // Add more anchors as needed (up to ~10 recommended)
+    // {0xDDDDDDDD, 51.730000, 36.125000, 155},  // Anchor 4: ...
+};
+
+#define NUM_ANCHORS (sizeof(ANCHOR_NODES) / sizeof(ANCHOR_NODES[0]))
